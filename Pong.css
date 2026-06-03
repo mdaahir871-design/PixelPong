@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0a0f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Press Start 2P', monospace;
+  overflow: hidden;
+}
+
+#wrapper {
+  position: relative;
+  width: 900px;
+  height: 600px;
+}
+
+#gameCanvas {
+  display: block;
+  image-rendering: pixelated;
+  border: 3px solid #00ffcc;
+  box-shadow: 0 0 30px #00ffcc55, 0 0 60px #00ffcc22;
+}
+
+/* ── Screens ── */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: rgba(0,0,0,0.88);
+  z-index: 10;
+}
+.screen.active { display: flex; }
+
+.logo {
+  font-size: 3rem;
+  color: #00ffcc;
+  text-shadow: 0 0 20px #00ffccaa, 4px 4px 0 #007755;
+  letter-spacing: 6px;
+  animation: flicker 3s infinite;
+}
+.logo.small { font-size: 1.8rem; }
+
+.subtitle {
+  font-size: 0.65rem;
+  color: #aaffee;
+  letter-spacing: 3px;
+  opacity: 0.7;
+}
+
+/* ── Buttons ── */
+.menu-buttons { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+.btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  padding: 14px 36px;
+  background: transparent;
+  color: #00ffcc;
+  border: 3px solid #00ffcc;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.1s;
+  image-rendering: pixelated;
+  position: relative;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #00ffcc;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.btn:hover { color: #0a0a0f; box-shadow: 0 0 20px #00ffcc; }
+.btn:hover::after { opacity: 1; }
+.btn:hover span, .btn:hover { z-index: 1; }
+.btn:active { transform: translate(2px,2px); }
+
+.btn.secondary { color: #ff6699; border-color: #ff6699; }
+.btn.secondary:hover { box-shadow: 0 0 20px #ff6699; color: #0a0a0f; }
+.btn.secondary:hover::after { background: #ff6699; opacity: 1; }
+
+.controls-hint {
+  display: flex;
+  gap: 40px;
+  font-size: 0.5rem;
+  color: #667;
+  letter-spacing: 1px;
+}
+
+/* ── Animations ── */
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  96% { opacity: 0.6; }
+  97% { opacity: 1; }
+}

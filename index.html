@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXEL PONG</title>
+  <link rel="stylesheet" href="Pong.css" />
+</head>
+<body>
+  <div id="wrapper">
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+    <div id="overlay" class="screen active">
+      <div class="logo">PIXEL PONG</div>
+      <div class="subtitle">↑↓ for retro action</div>
+      <div class="menu-buttons">
+        <button class="btn" id="btnVsAI">1 SPILLER (vs AI)</button>
+        <button class="btn" id="btn2P">2 SPILLERE</button>
+      </div>
+      <div class="controls-hint">
+        <span>Spiller 1: W / S</span>
+        <span>Spiller 2: ↑ / ↓</span>
+      </div>
+    </div>
+    <div id="pauseScreen" class="screen">
+      <div class="logo small">PAUSE</div>
+      <button class="btn" id="btnResume">FORTSETT</button>
+      <button class="btn secondary" id="btnMenuFromPause">MENY</button>
+    </div>
+    <div id="gameoverScreen" class="screen">
+      <div class="logo small" id="winnerText">SPILLER 1 VINNER!</div>
+      <button class="btn" id="btnPlayAgain">SPILL IGJEN</button>
+      <button class="btn secondary" id="btnMenuFromEnd">MENY</button>
+    </div>
+  </div>
+  <script src="Ping.js"></script>
+</body>
+</html>
